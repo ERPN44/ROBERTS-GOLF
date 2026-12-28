@@ -5,14 +5,14 @@ Proyecto independiente para administrar el grupo Roberts.
 ## Firebase
 Proyecto: `app-golf-99386`. Firestore en la ubicación multi-región `nam5`. La configuración web se guarda localmente en `.env.local`, nunca en este repositorio público.
 
-## Acceso inicial v0.4.0
+## Acceso inicial v0.4.1
 - Inicio de sesión con Firebase Authentication (correo y contraseña).
 - Correo designado para Administrador General: `emilioperez8114@gmail.com`.
-- El primer acceso crea `roles/{uid}` únicamente si el correo coincide y está verificado.
+- El primer acceso crea `roles/{uid}` cuando el correo autenticado coincide. No se exige verificación del correo.
 - El documento de rol no puede modificarse ni eliminarse desde el cliente.
 - Las demás colecciones de Firestore permanecen bloqueadas hasta implementar y probar reglas por rol.
 
-Antes del primer acceso, verifica el correo del Administrador General en Firebase Authentication. Después de publicar esta versión y desplegar las reglas, inicia sesión con esa cuenta.
+Después de publicar esta versión y desplegar las reglas, inicia sesión con la cuenta designada.
 
 ## Estado y limitaciones
 Esta versión incorpora el acceso y el bootstrap protegido del rol inicial. No implementa todavía los módulos productivos de jugadores, jornadas, scores, finanzas ni la migración histórica. No se declara conexión desplegada hasta completar build, pruebas y despliegue.
