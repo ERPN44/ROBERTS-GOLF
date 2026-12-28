@@ -1,9 +1,20 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Deny all client access until role-aware rules and tested backend workflows are deployed.
-    match /{document=**} {
-      allow read, write: if false;
+    match /roles/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      // One-time bootstrap for the designated, verified General Administrator.
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email == "emilioperez8114@gmail.com"
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(["email", "role", "active", "createdAt"])
+        && request.resource.data.email == "emilioperez8114@gmail.com"
+        && request.resource.data.role == "administrador_general"
+        && request.resource.data.active == true;
+      allow update, delete: if false;
     }
+    // All other collections remain closed until role-based rules are tested.
+    match /{document=**} { allow read, write: if false; }
   }
 }
