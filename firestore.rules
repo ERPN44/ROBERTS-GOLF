@@ -3,11 +3,10 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /roles/{userId} {
       allow read: if request.auth != null && request.auth.uid == userId;
-      // One-time bootstrap for the designated, verified General Administrator.
+      // Bootstrap the single designated General Administrator. Email verification is not required.
       allow create: if request.auth != null
         && request.auth.uid == userId
         && request.auth.token.email == "emilioperez8114@gmail.com"
-        && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly(["email", "role", "active", "createdAt"])
         && request.resource.data.email == "emilioperez8114@gmail.com"
         && request.resource.data.role == "administrador_general"
