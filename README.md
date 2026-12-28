@@ -3,23 +3,24 @@
 Proyecto independiente para administrar el grupo Roberts.
 
 ## Firebase
-Proyecto: `app-golf-99386`. Firestore creado en la ubicación multi-región `nam5`. La configuración del SDK web se guarda localmente en `.env.local`, nunca en este repositorio público.
+Proyecto: `app-golf-99386`. Firestore en la ubicación multi-región `nam5`. La configuración web se guarda localmente en `.env.local`, nunca en este repositorio público.
 
-## Estado actual del repositorio
-Este repositorio contiene el esqueleto inicial de Vite, el archivo de configuración Firebase de ejemplo y reglas Firestore cerradas por defecto. Todavía no representa una aplicación productiva ni una conexión desplegada a Firestore.
+## Acceso inicial v0.4.0
+- Inicio de sesión con Firebase Authentication (correo y contraseña).
+- Correo designado para Administrador General: `emilioperez8114@gmail.com`.
+- El primer acceso crea `roles/{uid}` únicamente si el correo coincide y está verificado.
+- El documento de rol no puede modificarse ni eliminarse desde el cliente.
+- Las demás colecciones de Firestore permanecen bloqueadas hasta implementar y probar reglas por rol.
 
-## Próximos pasos obligatorios
-1. Integrar el resto del proyecto de aplicación y las funciones backend.
-2. Ejecutar pruebas de compilación y Firebase Emulator Suite.
-3. Configurar Authentication sin registro público.
-4. Diseñar y probar reglas por roles; no abrir escrituras hasta validarlas.
-5. Desplegar funciones y reglas en el proyecto de desarrollo.
-6. Configurar respaldos y probar restauración.
-7. Migrar el Excel con conciliación y respaldo previo.
+Antes del primer acceso, verifica el correo del Administrador General en Firebase Authentication. Después de publicar esta versión y desplegar las reglas, inicia sesión con esa cuenta.
+
+## Estado y limitaciones
+Esta versión incorpora el acceso y el bootstrap protegido del rol inicial. No implementa todavía los módulos productivos de jugadores, jornadas, scores, finanzas ni la migración histórica. No se declara conexión desplegada hasta completar build, pruebas y despliegue.
 
 ## Reglas de negocio
 - Un Administrador General y varios Administradores Autorizados.
+- Solo el Administrador General podrá crear o revocar administradores, mediante backend seguro.
 - Los jugadores se desactivan; nunca se eliminan físicamente.
-- Los scores, handicaps, jornadas y movimientos históricos se conservan.
+- Scores, handicaps, jornadas y movimientos históricos se conservan.
 - Los movimientos financieros definitivos requieren autorización.
 - Ningún cambio debe borrar ni sobrescribir información histórica.
