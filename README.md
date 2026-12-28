@@ -3,7 +3,7 @@
 Proyecto independiente para administrar el grupo Roberts.
 
 ## Firebase
-Proyecto previsto: `app-golf-99386`. La configuración del SDK web se guarda localmente en `.env.local`, nunca en este repositorio público.
+Proyecto: `app-golf-99386`. Firestore creado en la ubicación multi-región `nam5`. La configuración del SDK web se guarda localmente en `.env.local`, nunca en este repositorio público.
 
 ## Estado actual del repositorio
 Este repositorio contiene el esqueleto inicial de Vite, el archivo de configuración Firebase de ejemplo y reglas Firestore cerradas por defecto. Todavía no representa una aplicación productiva ni una conexión desplegada a Firestore.
