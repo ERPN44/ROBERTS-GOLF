@@ -1,14 +1,13 @@
 {
   "name": "roberts-golf",
-  "version": "0.3.1",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "firebase:emulators": "firebase emulators:start",
-    "firebase:deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes"
+    "firebase:emulators": "firebase emulators:start"
   },
   "dependencies": {
     "firebase": "^12.6.0"
