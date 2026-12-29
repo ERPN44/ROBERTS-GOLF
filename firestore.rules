@@ -1,19 +1,18 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    match /roles/{userId} {
-      allow read: if request.auth != null && request.auth.uid == userId;
-      // Bootstrap the single designated General Administrator. Email verification is not required.
-      allow create: if request.auth != null
-        && request.auth.uid == userId
-        && request.auth.token.email == "emilioperez8114@gmail.com"
-        && request.resource.data.keys().hasOnly(["email", "role", "active", "createdAt"])
-        && request.resource.data.email == "emilioperez8114@gmail.com"
-        && request.resource.data.role == "administrador_general"
-        && request.resource.data.active == true;
-      allow update, delete: if false;
-    }
-    // All other collections remain closed until role-based rules are tested.
-    match /{document=**} { allow read, write: if false; }
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth != null;}
+  function roleDoc(){return get(/databases/$(database)/documents/roles/$(request.auth.uid)).data;}
+  function admin(){return signedIn() && exists(/databases/$(database)/documents/roles/$(request.auth.uid)) && roleDoc().active == true && (roleDoc().role == "administrador_general" || roleDoc().role == "administrador_autorizado");}
+  match /roles/{uid} {
+   allow read: if signedIn() && (request.auth.uid == uid || admin());
+   allow create: if signedIn() && request.auth.uid == uid && request.auth.token.email == "emilioperez8114@gmail.com" && request.resource.data.email == "emilioperez8114@gmail.com" && request.resource.data.role == "administrador_general" && request.resource.data.active == true;
+   allow update, delete: if admin() && roleDoc().role == "administrador_general";
   }
+  match /players/{id} {allow read,create,update:if admin();allow delete:if false;}
+  match /rounds/{id} {allow read,create,update:if admin();allow delete:if false;}
+  match /transactions/{id} {allow read,create:if admin();allow update:if admin()&&roleDoc().role=="administrador_general";allow delete:if false;}
+  match /auditLogs/{id} {allow read,create:if admin();allow update,delete:if false;}
+  match /{document=**} {allow read,write:if false;}
+ }
 }
