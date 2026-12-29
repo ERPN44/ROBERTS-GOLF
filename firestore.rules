@@ -13,6 +13,9 @@ service cloud.firestore {
   match /rounds/{id} {allow read,create,update:if admin();allow delete:if false;}
   match /transactions/{id} {allow read,create:if admin();allow update:if admin()&&roleDoc().role=="administrador_general";allow delete:if false;}
   match /auditLogs/{id} {allow read,create:if admin();allow update,delete:if false;}
+  match /legacyImportBatches/{batchId} {allow read: if admin(); allow write: if false; match /sheetChunks/{chunkId} {allow read: if admin(); allow write: if false;}}
+  match /legacyPlayers/{id} {allow read: if admin(); allow write: if false;}
+  match /legacyCards/{id} {allow read: if admin(); allow write: if false;}
   match /{document=**} {allow read,write:if false;}
  }
 }
